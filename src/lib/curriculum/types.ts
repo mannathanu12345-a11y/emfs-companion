@@ -9,6 +9,10 @@ export interface Book {
   author: string;
   pageCount: number;
   editions: Edition[];
+  category?: string;
+  cover?: string;
+  coverPreset?: string;
+  editionDetails?: { language: Edition; translator: string; pages: number; paired: boolean }[];
 }
 
 export interface PacingOffset {

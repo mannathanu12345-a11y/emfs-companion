@@ -92,7 +92,11 @@ export function AdminStoreProvider({ children }: { children: ReactNode }) {
             const j = i + dir;
             if (j < 0 || j >= s.length) return s;
             const n = [...s];
-            [n[i], n[j]] = [n[j]!, n[i]!];
+            const a = n[i];
+            const b = n[j];
+            if (!a || !b) return s;
+            n[i] = b;
+            n[j] = a;
             return reslot(n);
           }),
       }}
