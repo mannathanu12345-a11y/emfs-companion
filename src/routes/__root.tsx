@@ -10,6 +10,8 @@ import {
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { AdminStoreProvider } from "@/lib/curriculum/admin-store";
+import { WorkspaceProvider } from "@/lib/curriculum/workspace-store";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -133,7 +135,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AdminStoreProvider><WorkspaceProvider><Outlet /></WorkspaceProvider></AdminStoreProvider>
     </QueryClientProvider>
   );
 }
