@@ -5,16 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BatchOverview } from "@/components/curriculum/BatchOverview";
 import { people, useAdminStore } from "@/lib/curriculum/admin-store";
+import { headMeta } from "@/lib/curriculum/workspace-rules";
 
 export const Route = createFileRoute("/admin/batches/$batchId")({
-  head: () => ({
-    meta: [
-      { title: "Batch detail — Super admin — EMFSC" },
-      { name: "description", content: "Schedule, batch admins and pace groups for one batch." },
-      { property: "og:title", content: "Batch detail — Super admin — EMFSC" },
-      { property: "og:description", content: "Schedule, batch admins and pace groups for one batch." },
-    ],
-  }),
+  head: () => headMeta("Batch detail", "Schedule, batch admins and pace groups for one batch."),
   component: BatchDetail,
 });
 

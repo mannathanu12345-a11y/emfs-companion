@@ -11,11 +11,26 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BatchWorkspaceRouteImport } from './routes/batch-workspace'
+import { Route as PaceWorkspaceRouteImport } from './routes/pace-workspace'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminCatalogRouteImport } from './routes/admin.catalog'
 import { Route as AdminProfileRouteImport } from './routes/admin.profile'
+import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
+import { Route as BatchWorkspaceIndexRouteImport } from './routes/batch-workspace.index'
+import { Route as PaceWorkspaceIndexRouteImport } from './routes/pace-workspace.index'
+import { Route as PaceWorkspaceComposeRouteImport } from './routes/pace-workspace.compose'
+import { Route as PaceWorkspaceHistoryRouteImport } from './routes/pace-workspace.history'
+import { Route as PaceWorkspaceRoadmapRouteImport } from './routes/pace-workspace.roadmap'
 import { Route as AdminBatchesIndexRouteImport } from './routes/admin.batches.index'
 import { Route as AdminBatchesBatchIdRouteImport } from './routes/admin.batches.$batchId'
+import { Route as AdminCatalogIndexRouteImport } from './routes/admin.catalog.index'
+import { Route as AdminCatalogBookIdRouteImport } from './routes/admin.catalog.$bookId'
+import { Route as BatchWorkspaceBooksIndexRouteImport } from './routes/batch-workspace.books.index'
+import { Route as BatchWorkspaceBooksBookIdRouteImport } from './routes/batch-workspace.books.$bookId'
+import { Route as BatchWorkspaceGroupsIndexRouteImport } from './routes/batch-workspace.groups.index'
+import { Route as BatchWorkspaceGroupsGroupIdRouteImport } from './routes/batch-workspace.groups.$groupId'
+import { Route as PaceWorkspaceBooksIndexRouteImport } from './routes/pace-workspace.books.index'
+import { Route as PaceWorkspaceBooksBookIdRouteImport } from './routes/pace-workspace.books.$bookId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,20 +42,55 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BatchWorkspaceRoute = BatchWorkspaceRouteImport.update({
+  id: '/batch-workspace',
+  path: '/batch-workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaceWorkspaceRoute = PaceWorkspaceRouteImport.update({
+  id: '/pace-workspace',
+  path: '/pace-workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCatalogRoute = AdminCatalogRouteImport.update({
-  id: '/catalog',
-  path: '/catalog',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminProfileRoute = AdminProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => AdminRoute,
+} as any)
+const AdminTasksRoute = AdminTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AdminRoute,
+} as any)
+const BatchWorkspaceIndexRoute = BatchWorkspaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BatchWorkspaceRoute,
+} as any)
+const PaceWorkspaceIndexRoute = PaceWorkspaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
+const PaceWorkspaceComposeRoute = PaceWorkspaceComposeRouteImport.update({
+  id: '/compose',
+  path: '/compose',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
+const PaceWorkspaceHistoryRoute = PaceWorkspaceHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
+const PaceWorkspaceRoadmapRoute = PaceWorkspaceRoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => PaceWorkspaceRoute,
 } as any)
 const AdminBatchesIndexRoute = AdminBatchesIndexRouteImport.update({
   id: '/batches/',
@@ -52,66 +102,199 @@ const AdminBatchesBatchIdRoute = AdminBatchesBatchIdRouteImport.update({
   path: '/batches/$batchId',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminCatalogIndexRoute = AdminCatalogIndexRouteImport.update({
+  id: '/catalog/',
+  path: '/catalog/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCatalogBookIdRoute = AdminCatalogBookIdRouteImport.update({
+  id: '/catalog/$bookId',
+  path: '/catalog/$bookId',
+  getParentRoute: () => AdminRoute,
+} as any)
+const BatchWorkspaceBooksIndexRoute =
+  BatchWorkspaceBooksIndexRouteImport.update({
+    id: '/books/',
+    path: '/books/',
+    getParentRoute: () => BatchWorkspaceRoute,
+  } as any)
+const BatchWorkspaceBooksBookIdRoute =
+  BatchWorkspaceBooksBookIdRouteImport.update({
+    id: '/books/$bookId',
+    path: '/books/$bookId',
+    getParentRoute: () => BatchWorkspaceRoute,
+  } as any)
+const BatchWorkspaceGroupsIndexRoute =
+  BatchWorkspaceGroupsIndexRouteImport.update({
+    id: '/groups/',
+    path: '/groups/',
+    getParentRoute: () => BatchWorkspaceRoute,
+  } as any)
+const BatchWorkspaceGroupsGroupIdRoute =
+  BatchWorkspaceGroupsGroupIdRouteImport.update({
+    id: '/groups/$groupId',
+    path: '/groups/$groupId',
+    getParentRoute: () => BatchWorkspaceRoute,
+  } as any)
+const PaceWorkspaceBooksIndexRoute = PaceWorkspaceBooksIndexRouteImport.update({
+  id: '/books/',
+  path: '/books/',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
+const PaceWorkspaceBooksBookIdRoute =
+  PaceWorkspaceBooksBookIdRouteImport.update({
+    id: '/books/$bookId',
+    path: '/books/$bookId',
+    getParentRoute: () => PaceWorkspaceRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/admin/catalog': typeof AdminCatalogRoute
+  '/batch-workspace': typeof BatchWorkspaceRouteWithChildren
+  '/pace-workspace': typeof PaceWorkspaceRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
+  '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
+  '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin/': typeof AdminIndexRoute
+  '/batch-workspace/': typeof BatchWorkspaceIndexRoute
+  '/pace-workspace/': typeof PaceWorkspaceIndexRoute
   '/admin/batches/$batchId': typeof AdminBatchesBatchIdRoute
+  '/admin/catalog/$bookId': typeof AdminCatalogBookIdRoute
+  '/batch-workspace/books/$bookId': typeof BatchWorkspaceBooksBookIdRoute
+  '/batch-workspace/groups/$groupId': typeof BatchWorkspaceGroupsGroupIdRoute
+  '/pace-workspace/books/$bookId': typeof PaceWorkspaceBooksBookIdRoute
   '/admin/batches/': typeof AdminBatchesIndexRoute
+  '/admin/catalog/': typeof AdminCatalogIndexRoute
+  '/batch-workspace/books/': typeof BatchWorkspaceBooksIndexRoute
+  '/batch-workspace/groups/': typeof BatchWorkspaceGroupsIndexRoute
+  '/pace-workspace/books/': typeof PaceWorkspaceBooksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin/catalog': typeof AdminCatalogRoute
   '/admin/profile': typeof AdminProfileRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
+  '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
+  '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin': typeof AdminIndexRoute
+  '/batch-workspace': typeof BatchWorkspaceIndexRoute
+  '/pace-workspace': typeof PaceWorkspaceIndexRoute
   '/admin/batches/$batchId': typeof AdminBatchesBatchIdRoute
+  '/admin/catalog/$bookId': typeof AdminCatalogBookIdRoute
+  '/batch-workspace/books/$bookId': typeof BatchWorkspaceBooksBookIdRoute
+  '/batch-workspace/groups/$groupId': typeof BatchWorkspaceGroupsGroupIdRoute
+  '/pace-workspace/books/$bookId': typeof PaceWorkspaceBooksBookIdRoute
   '/admin/batches': typeof AdminBatchesIndexRoute
+  '/admin/catalog': typeof AdminCatalogIndexRoute
+  '/batch-workspace/books': typeof BatchWorkspaceBooksIndexRoute
+  '/batch-workspace/groups': typeof BatchWorkspaceGroupsIndexRoute
+  '/pace-workspace/books': typeof PaceWorkspaceBooksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/admin/catalog': typeof AdminCatalogRoute
+  '/batch-workspace': typeof BatchWorkspaceRouteWithChildren
+  '/pace-workspace': typeof PaceWorkspaceRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
+  '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
+  '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin/': typeof AdminIndexRoute
+  '/batch-workspace/': typeof BatchWorkspaceIndexRoute
+  '/pace-workspace/': typeof PaceWorkspaceIndexRoute
   '/admin/batches/$batchId': typeof AdminBatchesBatchIdRoute
+  '/admin/catalog/$bookId': typeof AdminCatalogBookIdRoute
+  '/batch-workspace/books/$bookId': typeof BatchWorkspaceBooksBookIdRoute
+  '/batch-workspace/groups/$groupId': typeof BatchWorkspaceGroupsGroupIdRoute
+  '/pace-workspace/books/$bookId': typeof PaceWorkspaceBooksBookIdRoute
   '/admin/batches/': typeof AdminBatchesIndexRoute
+  '/admin/catalog/': typeof AdminCatalogIndexRoute
+  '/batch-workspace/books/': typeof BatchWorkspaceBooksIndexRoute
+  '/batch-workspace/groups/': typeof BatchWorkspaceGroupsIndexRoute
+  '/pace-workspace/books/': typeof PaceWorkspaceBooksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
-    | '/admin/catalog'
+    | '/batch-workspace'
+    | '/pace-workspace'
     | '/admin/profile'
+    | '/admin/tasks'
+    | '/pace-workspace/compose'
+    | '/pace-workspace/history'
+    | '/pace-workspace/roadmap'
     | '/admin/'
+    | '/batch-workspace/'
+    | '/pace-workspace/'
     | '/admin/batches/$batchId'
+    | '/admin/catalog/$bookId'
+    | '/batch-workspace/books/$bookId'
+    | '/batch-workspace/groups/$groupId'
+    | '/pace-workspace/books/$bookId'
     | '/admin/batches/'
+    | '/admin/catalog/'
+    | '/batch-workspace/books/'
+    | '/batch-workspace/groups/'
+    | '/pace-workspace/books/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin/catalog'
     | '/admin/profile'
+    | '/admin/tasks'
+    | '/pace-workspace/compose'
+    | '/pace-workspace/history'
+    | '/pace-workspace/roadmap'
     | '/admin'
+    | '/batch-workspace'
+    | '/pace-workspace'
     | '/admin/batches/$batchId'
+    | '/admin/catalog/$bookId'
+    | '/batch-workspace/books/$bookId'
+    | '/batch-workspace/groups/$groupId'
+    | '/pace-workspace/books/$bookId'
     | '/admin/batches'
+    | '/admin/catalog'
+    | '/batch-workspace/books'
+    | '/batch-workspace/groups'
+    | '/pace-workspace/books'
   id:
     | '__root__'
     | '/'
     | '/admin'
-    | '/admin/catalog'
+    | '/batch-workspace'
+    | '/pace-workspace'
     | '/admin/profile'
+    | '/admin/tasks'
+    | '/pace-workspace/compose'
+    | '/pace-workspace/history'
+    | '/pace-workspace/roadmap'
     | '/admin/'
+    | '/batch-workspace/'
+    | '/pace-workspace/'
     | '/admin/batches/$batchId'
+    | '/admin/catalog/$bookId'
+    | '/batch-workspace/books/$bookId'
+    | '/batch-workspace/groups/$groupId'
+    | '/pace-workspace/books/$bookId'
     | '/admin/batches/'
+    | '/admin/catalog/'
+    | '/batch-workspace/books/'
+    | '/batch-workspace/groups/'
+    | '/pace-workspace/books/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  BatchWorkspaceRoute: typeof BatchWorkspaceRouteWithChildren
+  PaceWorkspaceRoute: typeof PaceWorkspaceRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -130,18 +313,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/batch-workspace': {
+      id: '/batch-workspace'
+      path: '/batch-workspace'
+      fullPath: '/batch-workspace'
+      preLoaderRoute: typeof BatchWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pace-workspace': {
+      id: '/pace-workspace'
+      path: '/pace-workspace'
+      fullPath: '/pace-workspace'
+      preLoaderRoute: typeof PaceWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/catalog': {
-      id: '/admin/catalog'
-      path: '/catalog'
-      fullPath: '/admin/catalog'
-      preLoaderRoute: typeof AdminCatalogRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/profile': {
@@ -150,6 +340,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/profile'
       preLoaderRoute: typeof AdminProfileRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin/tasks': {
+      id: '/admin/tasks'
+      path: '/tasks'
+      fullPath: '/admin/tasks'
+      preLoaderRoute: typeof AdminTasksRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/batch-workspace/': {
+      id: '/batch-workspace/'
+      path: '/'
+      fullPath: '/batch-workspace/'
+      preLoaderRoute: typeof BatchWorkspaceIndexRouteImport
+      parentRoute: typeof BatchWorkspaceRoute
+    }
+    '/pace-workspace/': {
+      id: '/pace-workspace/'
+      path: '/'
+      fullPath: '/pace-workspace/'
+      preLoaderRoute: typeof PaceWorkspaceIndexRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/pace-workspace/compose': {
+      id: '/pace-workspace/compose'
+      path: '/compose'
+      fullPath: '/pace-workspace/compose'
+      preLoaderRoute: typeof PaceWorkspaceComposeRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/pace-workspace/history': {
+      id: '/pace-workspace/history'
+      path: '/history'
+      fullPath: '/pace-workspace/history'
+      preLoaderRoute: typeof PaceWorkspaceHistoryRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/pace-workspace/roadmap': {
+      id: '/pace-workspace/roadmap'
+      path: '/roadmap'
+      fullPath: '/pace-workspace/roadmap'
+      preLoaderRoute: typeof PaceWorkspaceRoadmapRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
     }
     '/admin/batches/': {
       id: '/admin/batches/'
@@ -165,30 +397,134 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBatchesBatchIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/catalog/': {
+      id: '/admin/catalog/'
+      path: '/catalog'
+      fullPath: '/admin/catalog/'
+      preLoaderRoute: typeof AdminCatalogIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/catalog/$bookId': {
+      id: '/admin/catalog/$bookId'
+      path: '/catalog/$bookId'
+      fullPath: '/admin/catalog/$bookId'
+      preLoaderRoute: typeof AdminCatalogBookIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/batch-workspace/books/': {
+      id: '/batch-workspace/books/'
+      path: '/books'
+      fullPath: '/batch-workspace/books/'
+      preLoaderRoute: typeof BatchWorkspaceBooksIndexRouteImport
+      parentRoute: typeof BatchWorkspaceRoute
+    }
+    '/batch-workspace/books/$bookId': {
+      id: '/batch-workspace/books/$bookId'
+      path: '/books/$bookId'
+      fullPath: '/batch-workspace/books/$bookId'
+      preLoaderRoute: typeof BatchWorkspaceBooksBookIdRouteImport
+      parentRoute: typeof BatchWorkspaceRoute
+    }
+    '/batch-workspace/groups/': {
+      id: '/batch-workspace/groups/'
+      path: '/groups'
+      fullPath: '/batch-workspace/groups/'
+      preLoaderRoute: typeof BatchWorkspaceGroupsIndexRouteImport
+      parentRoute: typeof BatchWorkspaceRoute
+    }
+    '/batch-workspace/groups/$groupId': {
+      id: '/batch-workspace/groups/$groupId'
+      path: '/groups/$groupId'
+      fullPath: '/batch-workspace/groups/$groupId'
+      preLoaderRoute: typeof BatchWorkspaceGroupsGroupIdRouteImport
+      parentRoute: typeof BatchWorkspaceRoute
+    }
+    '/pace-workspace/books/': {
+      id: '/pace-workspace/books/'
+      path: '/books'
+      fullPath: '/pace-workspace/books/'
+      preLoaderRoute: typeof PaceWorkspaceBooksIndexRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/pace-workspace/books/$bookId': {
+      id: '/pace-workspace/books/$bookId'
+      path: '/books/$bookId'
+      fullPath: '/pace-workspace/books/$bookId'
+      preLoaderRoute: typeof PaceWorkspaceBooksBookIdRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
   }
 }
 
 interface AdminRouteChildren {
-  AdminCatalogRoute: typeof AdminCatalogRoute
   AdminProfileRoute: typeof AdminProfileRoute
+  AdminTasksRoute: typeof AdminTasksRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminBatchesBatchIdRoute: typeof AdminBatchesBatchIdRoute
+  AdminCatalogBookIdRoute: typeof AdminCatalogBookIdRoute
   AdminBatchesIndexRoute: typeof AdminBatchesIndexRoute
+  AdminCatalogIndexRoute: typeof AdminCatalogIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminCatalogRoute: AdminCatalogRoute,
   AdminProfileRoute: AdminProfileRoute,
+  AdminTasksRoute: AdminTasksRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminBatchesBatchIdRoute: AdminBatchesBatchIdRoute,
+  AdminCatalogBookIdRoute: AdminCatalogBookIdRoute,
   AdminBatchesIndexRoute: AdminBatchesIndexRoute,
+  AdminCatalogIndexRoute: AdminCatalogIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface BatchWorkspaceRouteChildren {
+  BatchWorkspaceIndexRoute: typeof BatchWorkspaceIndexRoute
+  BatchWorkspaceBooksBookIdRoute: typeof BatchWorkspaceBooksBookIdRoute
+  BatchWorkspaceGroupsGroupIdRoute: typeof BatchWorkspaceGroupsGroupIdRoute
+  BatchWorkspaceBooksIndexRoute: typeof BatchWorkspaceBooksIndexRoute
+  BatchWorkspaceGroupsIndexRoute: typeof BatchWorkspaceGroupsIndexRoute
+}
+
+const BatchWorkspaceRouteChildren: BatchWorkspaceRouteChildren = {
+  BatchWorkspaceIndexRoute: BatchWorkspaceIndexRoute,
+  BatchWorkspaceBooksBookIdRoute: BatchWorkspaceBooksBookIdRoute,
+  BatchWorkspaceGroupsGroupIdRoute: BatchWorkspaceGroupsGroupIdRoute,
+  BatchWorkspaceBooksIndexRoute: BatchWorkspaceBooksIndexRoute,
+  BatchWorkspaceGroupsIndexRoute: BatchWorkspaceGroupsIndexRoute,
+}
+
+const BatchWorkspaceRouteWithChildren = BatchWorkspaceRoute._addFileChildren(
+  BatchWorkspaceRouteChildren,
+)
+
+interface PaceWorkspaceRouteChildren {
+  PaceWorkspaceComposeRoute: typeof PaceWorkspaceComposeRoute
+  PaceWorkspaceHistoryRoute: typeof PaceWorkspaceHistoryRoute
+  PaceWorkspaceRoadmapRoute: typeof PaceWorkspaceRoadmapRoute
+  PaceWorkspaceIndexRoute: typeof PaceWorkspaceIndexRoute
+  PaceWorkspaceBooksBookIdRoute: typeof PaceWorkspaceBooksBookIdRoute
+  PaceWorkspaceBooksIndexRoute: typeof PaceWorkspaceBooksIndexRoute
+}
+
+const PaceWorkspaceRouteChildren: PaceWorkspaceRouteChildren = {
+  PaceWorkspaceComposeRoute: PaceWorkspaceComposeRoute,
+  PaceWorkspaceHistoryRoute: PaceWorkspaceHistoryRoute,
+  PaceWorkspaceRoadmapRoute: PaceWorkspaceRoadmapRoute,
+  PaceWorkspaceIndexRoute: PaceWorkspaceIndexRoute,
+  PaceWorkspaceBooksBookIdRoute: PaceWorkspaceBooksBookIdRoute,
+  PaceWorkspaceBooksIndexRoute: PaceWorkspaceBooksIndexRoute,
+}
+
+const PaceWorkspaceRouteWithChildren = PaceWorkspaceRoute._addFileChildren(
+  PaceWorkspaceRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  BatchWorkspaceRoute: BatchWorkspaceRouteWithChildren,
+  PaceWorkspaceRoute: PaceWorkspaceRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

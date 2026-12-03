@@ -5,16 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { people, useAdminStore, type AdminBatch, type BatchStatus } from "@/lib/curriculum/admin-store";
+import { headMeta } from "@/lib/curriculum/workspace-rules";
 
 export const Route = createFileRoute("/admin/batches/")({
-  head: () => ({
-    meta: [
-      { title: "Batches — Super admin — EMFSC" },
-      { name: "description", content: "Create, edit and remove batches and assign batch admins." },
-      { property: "og:title", content: "Batches — Super admin — EMFSC" },
-      { property: "og:description", content: "Create, edit and remove batches and assign batch admins." },
-    ],
-  }),
+  head: () => headMeta("Batches", "Create, edit and remove batches and assign batch admins."),
   component: BatchesPage,
 });
 

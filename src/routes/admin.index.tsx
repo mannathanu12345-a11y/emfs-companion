@@ -1,14 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { SuperAdminView } from "@/components/curriculum/SuperAdminView";
+import { createFileRoute } from '@tanstack/react-router';
+import { Overview } from '@/components/workspace/monitoring';
+import { headMeta } from '@/lib/curriculum/workspace-rules';
 
-export const Route = createFileRoute("/admin/")({
-  head: () => ({
-    meta: [
-      { title: "Overview — Super admin — EMFSC" },
-      { name: "description", content: "Curriculum health, review requests and batch progress at a glance." },
-      { property: "og:title", content: "Overview — Super admin — EMFSC" },
-      { property: "og:description", content: "Curriculum health, review requests and batch progress at a glance." },
-    ],
-  }),
-  component: SuperAdminView,
+export const Route = createFileRoute('/admin/')({
+  head: () => headMeta('Program overview', 'Monitor catalog readiness, active batches, shared tasks and group membership.'),
+  component: () => <Overview scope="admin" />,
 });
