@@ -18,8 +18,11 @@ import { Route as AdminProfileRouteImport } from './routes/admin.profile'
 import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
 import { Route as BatchWorkspaceIndexRouteImport } from './routes/batch-workspace.index'
 import { Route as PaceWorkspaceIndexRouteImport } from './routes/pace-workspace.index'
+import { Route as PaceWorkspaceAttendanceRouteImport } from './routes/pace-workspace.attendance'
 import { Route as PaceWorkspaceComposeRouteImport } from './routes/pace-workspace.compose'
 import { Route as PaceWorkspaceHistoryRouteImport } from './routes/pace-workspace.history'
+import { Route as PaceWorkspaceMembersRouteImport } from './routes/pace-workspace.members'
+import { Route as PaceWorkspaceProgressRouteImport } from './routes/pace-workspace.progress'
 import { Route as PaceWorkspaceRoadmapRouteImport } from './routes/pace-workspace.roadmap'
 import { Route as AdminBatchesIndexRouteImport } from './routes/admin.batches.index'
 import { Route as AdminBatchesBatchIdRouteImport } from './routes/admin.batches.$batchId'
@@ -77,6 +80,11 @@ const PaceWorkspaceIndexRoute = PaceWorkspaceIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PaceWorkspaceRoute,
 } as any)
+const PaceWorkspaceAttendanceRoute = PaceWorkspaceAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
 const PaceWorkspaceComposeRoute = PaceWorkspaceComposeRouteImport.update({
   id: '/compose',
   path: '/compose',
@@ -85,6 +93,16 @@ const PaceWorkspaceComposeRoute = PaceWorkspaceComposeRouteImport.update({
 const PaceWorkspaceHistoryRoute = PaceWorkspaceHistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
+const PaceWorkspaceMembersRoute = PaceWorkspaceMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => PaceWorkspaceRoute,
+} as any)
+const PaceWorkspaceProgressRoute = PaceWorkspaceProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
   getParentRoute: () => PaceWorkspaceRoute,
 } as any)
 const PaceWorkspaceRoadmapRoute = PaceWorkspaceRoadmapRouteImport.update({
@@ -155,8 +173,11 @@ export interface FileRoutesByFullPath {
   '/pace-workspace': typeof PaceWorkspaceRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/pace-workspace/attendance': typeof PaceWorkspaceAttendanceRoute
   '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
   '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
+  '/pace-workspace/members': typeof PaceWorkspaceMembersRoute
+  '/pace-workspace/progress': typeof PaceWorkspaceProgressRoute
   '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin/': typeof AdminIndexRoute
   '/batch-workspace/': typeof BatchWorkspaceIndexRoute
@@ -176,8 +197,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/pace-workspace/attendance': typeof PaceWorkspaceAttendanceRoute
   '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
   '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
+  '/pace-workspace/members': typeof PaceWorkspaceMembersRoute
+  '/pace-workspace/progress': typeof PaceWorkspaceProgressRoute
   '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin': typeof AdminIndexRoute
   '/batch-workspace': typeof BatchWorkspaceIndexRoute
@@ -201,8 +225,11 @@ export interface FileRoutesById {
   '/pace-workspace': typeof PaceWorkspaceRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/pace-workspace/attendance': typeof PaceWorkspaceAttendanceRoute
   '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
   '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
+  '/pace-workspace/members': typeof PaceWorkspaceMembersRoute
+  '/pace-workspace/progress': typeof PaceWorkspaceProgressRoute
   '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin/': typeof AdminIndexRoute
   '/batch-workspace/': typeof BatchWorkspaceIndexRoute
@@ -227,8 +254,11 @@ export interface FileRouteTypes {
     | '/pace-workspace'
     | '/admin/profile'
     | '/admin/tasks'
+    | '/pace-workspace/attendance'
     | '/pace-workspace/compose'
     | '/pace-workspace/history'
+    | '/pace-workspace/members'
+    | '/pace-workspace/progress'
     | '/pace-workspace/roadmap'
     | '/admin/'
     | '/batch-workspace/'
@@ -248,8 +278,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin/profile'
     | '/admin/tasks'
+    | '/pace-workspace/attendance'
     | '/pace-workspace/compose'
     | '/pace-workspace/history'
+    | '/pace-workspace/members'
+    | '/pace-workspace/progress'
     | '/pace-workspace/roadmap'
     | '/admin'
     | '/batch-workspace'
@@ -272,8 +305,11 @@ export interface FileRouteTypes {
     | '/pace-workspace'
     | '/admin/profile'
     | '/admin/tasks'
+    | '/pace-workspace/attendance'
     | '/pace-workspace/compose'
     | '/pace-workspace/history'
+    | '/pace-workspace/members'
+    | '/pace-workspace/progress'
     | '/pace-workspace/roadmap'
     | '/admin/'
     | '/batch-workspace/'
@@ -362,6 +398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaceWorkspaceIndexRouteImport
       parentRoute: typeof PaceWorkspaceRoute
     }
+    '/pace-workspace/attendance': {
+      id: '/pace-workspace/attendance'
+      path: '/attendance'
+      fullPath: '/pace-workspace/attendance'
+      preLoaderRoute: typeof PaceWorkspaceAttendanceRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
     '/pace-workspace/compose': {
       id: '/pace-workspace/compose'
       path: '/compose'
@@ -374,6 +417,20 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/pace-workspace/history'
       preLoaderRoute: typeof PaceWorkspaceHistoryRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/pace-workspace/members': {
+      id: '/pace-workspace/members'
+      path: '/members'
+      fullPath: '/pace-workspace/members'
+      preLoaderRoute: typeof PaceWorkspaceMembersRouteImport
+      parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/pace-workspace/progress': {
+      id: '/pace-workspace/progress'
+      path: '/progress'
+      fullPath: '/pace-workspace/progress'
+      preLoaderRoute: typeof PaceWorkspaceProgressRouteImport
       parentRoute: typeof PaceWorkspaceRoute
     }
     '/pace-workspace/roadmap': {
@@ -499,8 +556,11 @@ const BatchWorkspaceRouteWithChildren = BatchWorkspaceRoute._addFileChildren(
 )
 
 interface PaceWorkspaceRouteChildren {
+  PaceWorkspaceAttendanceRoute: typeof PaceWorkspaceAttendanceRoute
   PaceWorkspaceComposeRoute: typeof PaceWorkspaceComposeRoute
   PaceWorkspaceHistoryRoute: typeof PaceWorkspaceHistoryRoute
+  PaceWorkspaceMembersRoute: typeof PaceWorkspaceMembersRoute
+  PaceWorkspaceProgressRoute: typeof PaceWorkspaceProgressRoute
   PaceWorkspaceRoadmapRoute: typeof PaceWorkspaceRoadmapRoute
   PaceWorkspaceIndexRoute: typeof PaceWorkspaceIndexRoute
   PaceWorkspaceBooksBookIdRoute: typeof PaceWorkspaceBooksBookIdRoute
@@ -508,8 +568,11 @@ interface PaceWorkspaceRouteChildren {
 }
 
 const PaceWorkspaceRouteChildren: PaceWorkspaceRouteChildren = {
+  PaceWorkspaceAttendanceRoute: PaceWorkspaceAttendanceRoute,
   PaceWorkspaceComposeRoute: PaceWorkspaceComposeRoute,
   PaceWorkspaceHistoryRoute: PaceWorkspaceHistoryRoute,
+  PaceWorkspaceMembersRoute: PaceWorkspaceMembersRoute,
+  PaceWorkspaceProgressRoute: PaceWorkspaceProgressRoute,
   PaceWorkspaceRoadmapRoute: PaceWorkspaceRoadmapRoute,
   PaceWorkspaceIndexRoute: PaceWorkspaceIndexRoute,
   PaceWorkspaceBooksBookIdRoute: PaceWorkspaceBooksBookIdRoute,
