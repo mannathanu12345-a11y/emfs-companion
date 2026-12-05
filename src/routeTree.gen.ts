@@ -12,11 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BatchWorkspaceRouteImport } from './routes/batch-workspace'
+import { Route as MemberWorkspaceRouteImport } from './routes/member-workspace'
 import { Route as PaceWorkspaceRouteImport } from './routes/pace-workspace'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminProfileRouteImport } from './routes/admin.profile'
 import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
 import { Route as BatchWorkspaceIndexRouteImport } from './routes/batch-workspace.index'
+import { Route as MemberWorkspaceIndexRouteImport } from './routes/member-workspace.index'
+import { Route as MemberWorkspaceGroupRouteImport } from './routes/member-workspace.group'
+import { Route as MemberWorkspaceProgressRouteImport } from './routes/member-workspace.progress'
+import { Route as MemberWorkspaceReflectionsRouteImport } from './routes/member-workspace.reflections'
+import { Route as MemberWorkspaceTodayRouteImport } from './routes/member-workspace.today'
 import { Route as PaceWorkspaceIndexRouteImport } from './routes/pace-workspace.index'
 import { Route as PaceWorkspaceAttendanceRouteImport } from './routes/pace-workspace.attendance'
 import { Route as PaceWorkspaceComposeRouteImport } from './routes/pace-workspace.compose'
@@ -32,8 +38,11 @@ import { Route as BatchWorkspaceBooksIndexRouteImport } from './routes/batch-wor
 import { Route as BatchWorkspaceBooksBookIdRouteImport } from './routes/batch-workspace.books.$bookId'
 import { Route as BatchWorkspaceGroupsIndexRouteImport } from './routes/batch-workspace.groups.index'
 import { Route as BatchWorkspaceGroupsGroupIdRouteImport } from './routes/batch-workspace.groups.$groupId'
+import { Route as MemberWorkspaceBooksIndexRouteImport } from './routes/member-workspace.books.index'
+import { Route as MemberWorkspaceBooksBookIdRouteImport } from './routes/member-workspace.books.$bookId'
 import { Route as PaceWorkspaceBooksIndexRouteImport } from './routes/pace-workspace.books.index'
 import { Route as PaceWorkspaceBooksBookIdRouteImport } from './routes/pace-workspace.books.$bookId'
+import { Route as MemberWorkspaceBooksBookIdExamRouteImport } from './routes/member-workspace.books.$bookId_.exam'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -48,6 +57,11 @@ const AdminRoute = AdminRouteImport.update({
 const BatchWorkspaceRoute = BatchWorkspaceRouteImport.update({
   id: '/batch-workspace',
   path: '/batch-workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemberWorkspaceRoute = MemberWorkspaceRouteImport.update({
+  id: '/member-workspace',
+  path: '/member-workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaceWorkspaceRoute = PaceWorkspaceRouteImport.update({
@@ -74,6 +88,32 @@ const BatchWorkspaceIndexRoute = BatchWorkspaceIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => BatchWorkspaceRoute,
+} as any)
+const MemberWorkspaceIndexRoute = MemberWorkspaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MemberWorkspaceRoute,
+} as any)
+const MemberWorkspaceGroupRoute = MemberWorkspaceGroupRouteImport.update({
+  id: '/group',
+  path: '/group',
+  getParentRoute: () => MemberWorkspaceRoute,
+} as any)
+const MemberWorkspaceProgressRoute = MemberWorkspaceProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => MemberWorkspaceRoute,
+} as any)
+const MemberWorkspaceReflectionsRoute =
+  MemberWorkspaceReflectionsRouteImport.update({
+    id: '/reflections',
+    path: '/reflections',
+    getParentRoute: () => MemberWorkspaceRoute,
+  } as any)
+const MemberWorkspaceTodayRoute = MemberWorkspaceTodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => MemberWorkspaceRoute,
 } as any)
 const PaceWorkspaceIndexRoute = PaceWorkspaceIndexRouteImport.update({
   id: '/',
@@ -154,6 +194,18 @@ const BatchWorkspaceGroupsGroupIdRoute =
     path: '/groups/$groupId',
     getParentRoute: () => BatchWorkspaceRoute,
   } as any)
+const MemberWorkspaceBooksIndexRoute =
+  MemberWorkspaceBooksIndexRouteImport.update({
+    id: '/books/',
+    path: '/books/',
+    getParentRoute: () => MemberWorkspaceRoute,
+  } as any)
+const MemberWorkspaceBooksBookIdRoute =
+  MemberWorkspaceBooksBookIdRouteImport.update({
+    id: '/books/$bookId',
+    path: '/books/$bookId',
+    getParentRoute: () => MemberWorkspaceRoute,
+  } as any)
 const PaceWorkspaceBooksIndexRoute = PaceWorkspaceBooksIndexRouteImport.update({
   id: '/books/',
   path: '/books/',
@@ -165,14 +217,25 @@ const PaceWorkspaceBooksBookIdRoute =
     path: '/books/$bookId',
     getParentRoute: () => PaceWorkspaceRoute,
   } as any)
+const MemberWorkspaceBooksBookIdExamRoute =
+  MemberWorkspaceBooksBookIdExamRouteImport.update({
+    id: '/books/$bookId_/exam',
+    path: '/books/$bookId/exam',
+    getParentRoute: () => MemberWorkspaceRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/batch-workspace': typeof BatchWorkspaceRouteWithChildren
+  '/member-workspace': typeof MemberWorkspaceRouteWithChildren
   '/pace-workspace': typeof PaceWorkspaceRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/member-workspace/group': typeof MemberWorkspaceGroupRoute
+  '/member-workspace/progress': typeof MemberWorkspaceProgressRoute
+  '/member-workspace/reflections': typeof MemberWorkspaceReflectionsRoute
+  '/member-workspace/today': typeof MemberWorkspaceTodayRoute
   '/pace-workspace/attendance': typeof PaceWorkspaceAttendanceRoute
   '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
   '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
@@ -181,22 +244,30 @@ export interface FileRoutesByFullPath {
   '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin/': typeof AdminIndexRoute
   '/batch-workspace/': typeof BatchWorkspaceIndexRoute
+  '/member-workspace/': typeof MemberWorkspaceIndexRoute
   '/pace-workspace/': typeof PaceWorkspaceIndexRoute
   '/admin/batches/$batchId': typeof AdminBatchesBatchIdRoute
   '/admin/catalog/$bookId': typeof AdminCatalogBookIdRoute
   '/batch-workspace/books/$bookId': typeof BatchWorkspaceBooksBookIdRoute
   '/batch-workspace/groups/$groupId': typeof BatchWorkspaceGroupsGroupIdRoute
+  '/member-workspace/books/$bookId': typeof MemberWorkspaceBooksBookIdRoute
   '/pace-workspace/books/$bookId': typeof PaceWorkspaceBooksBookIdRoute
   '/admin/batches/': typeof AdminBatchesIndexRoute
   '/admin/catalog/': typeof AdminCatalogIndexRoute
   '/batch-workspace/books/': typeof BatchWorkspaceBooksIndexRoute
   '/batch-workspace/groups/': typeof BatchWorkspaceGroupsIndexRoute
+  '/member-workspace/books/': typeof MemberWorkspaceBooksIndexRoute
   '/pace-workspace/books/': typeof PaceWorkspaceBooksIndexRoute
+  '/member-workspace/books/$bookId/exam': typeof MemberWorkspaceBooksBookIdExamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/member-workspace/group': typeof MemberWorkspaceGroupRoute
+  '/member-workspace/progress': typeof MemberWorkspaceProgressRoute
+  '/member-workspace/reflections': typeof MemberWorkspaceReflectionsRoute
+  '/member-workspace/today': typeof MemberWorkspaceTodayRoute
   '/pace-workspace/attendance': typeof PaceWorkspaceAttendanceRoute
   '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
   '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
@@ -205,26 +276,35 @@ export interface FileRoutesByTo {
   '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin': typeof AdminIndexRoute
   '/batch-workspace': typeof BatchWorkspaceIndexRoute
+  '/member-workspace': typeof MemberWorkspaceIndexRoute
   '/pace-workspace': typeof PaceWorkspaceIndexRoute
   '/admin/batches/$batchId': typeof AdminBatchesBatchIdRoute
   '/admin/catalog/$bookId': typeof AdminCatalogBookIdRoute
   '/batch-workspace/books/$bookId': typeof BatchWorkspaceBooksBookIdRoute
   '/batch-workspace/groups/$groupId': typeof BatchWorkspaceGroupsGroupIdRoute
+  '/member-workspace/books/$bookId': typeof MemberWorkspaceBooksBookIdRoute
   '/pace-workspace/books/$bookId': typeof PaceWorkspaceBooksBookIdRoute
   '/admin/batches': typeof AdminBatchesIndexRoute
   '/admin/catalog': typeof AdminCatalogIndexRoute
   '/batch-workspace/books': typeof BatchWorkspaceBooksIndexRoute
   '/batch-workspace/groups': typeof BatchWorkspaceGroupsIndexRoute
+  '/member-workspace/books': typeof MemberWorkspaceBooksIndexRoute
   '/pace-workspace/books': typeof PaceWorkspaceBooksIndexRoute
+  '/member-workspace/books/$bookId/exam': typeof MemberWorkspaceBooksBookIdExamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/batch-workspace': typeof BatchWorkspaceRouteWithChildren
+  '/member-workspace': typeof MemberWorkspaceRouteWithChildren
   '/pace-workspace': typeof PaceWorkspaceRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/member-workspace/group': typeof MemberWorkspaceGroupRoute
+  '/member-workspace/progress': typeof MemberWorkspaceProgressRoute
+  '/member-workspace/reflections': typeof MemberWorkspaceReflectionsRoute
+  '/member-workspace/today': typeof MemberWorkspaceTodayRoute
   '/pace-workspace/attendance': typeof PaceWorkspaceAttendanceRoute
   '/pace-workspace/compose': typeof PaceWorkspaceComposeRoute
   '/pace-workspace/history': typeof PaceWorkspaceHistoryRoute
@@ -233,17 +313,21 @@ export interface FileRoutesById {
   '/pace-workspace/roadmap': typeof PaceWorkspaceRoadmapRoute
   '/admin/': typeof AdminIndexRoute
   '/batch-workspace/': typeof BatchWorkspaceIndexRoute
+  '/member-workspace/': typeof MemberWorkspaceIndexRoute
   '/pace-workspace/': typeof PaceWorkspaceIndexRoute
   '/admin/batches/$batchId': typeof AdminBatchesBatchIdRoute
   '/admin/catalog/$bookId': typeof AdminCatalogBookIdRoute
   '/batch-workspace/books/$bookId': typeof BatchWorkspaceBooksBookIdRoute
   '/batch-workspace/groups/$groupId': typeof BatchWorkspaceGroupsGroupIdRoute
+  '/member-workspace/books/$bookId': typeof MemberWorkspaceBooksBookIdRoute
   '/pace-workspace/books/$bookId': typeof PaceWorkspaceBooksBookIdRoute
   '/admin/batches/': typeof AdminBatchesIndexRoute
   '/admin/catalog/': typeof AdminCatalogIndexRoute
   '/batch-workspace/books/': typeof BatchWorkspaceBooksIndexRoute
   '/batch-workspace/groups/': typeof BatchWorkspaceGroupsIndexRoute
+  '/member-workspace/books/': typeof MemberWorkspaceBooksIndexRoute
   '/pace-workspace/books/': typeof PaceWorkspaceBooksIndexRoute
+  '/member-workspace/books/$bookId_/exam': typeof MemberWorkspaceBooksBookIdExamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,9 +335,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/batch-workspace'
+    | '/member-workspace'
     | '/pace-workspace'
     | '/admin/profile'
     | '/admin/tasks'
+    | '/member-workspace/group'
+    | '/member-workspace/progress'
+    | '/member-workspace/reflections'
+    | '/member-workspace/today'
     | '/pace-workspace/attendance'
     | '/pace-workspace/compose'
     | '/pace-workspace/history'
@@ -262,22 +351,30 @@ export interface FileRouteTypes {
     | '/pace-workspace/roadmap'
     | '/admin/'
     | '/batch-workspace/'
+    | '/member-workspace/'
     | '/pace-workspace/'
     | '/admin/batches/$batchId'
     | '/admin/catalog/$bookId'
     | '/batch-workspace/books/$bookId'
     | '/batch-workspace/groups/$groupId'
+    | '/member-workspace/books/$bookId'
     | '/pace-workspace/books/$bookId'
     | '/admin/batches/'
     | '/admin/catalog/'
     | '/batch-workspace/books/'
     | '/batch-workspace/groups/'
+    | '/member-workspace/books/'
     | '/pace-workspace/books/'
+    | '/member-workspace/books/$bookId/exam'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin/profile'
     | '/admin/tasks'
+    | '/member-workspace/group'
+    | '/member-workspace/progress'
+    | '/member-workspace/reflections'
+    | '/member-workspace/today'
     | '/pace-workspace/attendance'
     | '/pace-workspace/compose'
     | '/pace-workspace/history'
@@ -286,25 +383,34 @@ export interface FileRouteTypes {
     | '/pace-workspace/roadmap'
     | '/admin'
     | '/batch-workspace'
+    | '/member-workspace'
     | '/pace-workspace'
     | '/admin/batches/$batchId'
     | '/admin/catalog/$bookId'
     | '/batch-workspace/books/$bookId'
     | '/batch-workspace/groups/$groupId'
+    | '/member-workspace/books/$bookId'
     | '/pace-workspace/books/$bookId'
     | '/admin/batches'
     | '/admin/catalog'
     | '/batch-workspace/books'
     | '/batch-workspace/groups'
+    | '/member-workspace/books'
     | '/pace-workspace/books'
+    | '/member-workspace/books/$bookId/exam'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/batch-workspace'
+    | '/member-workspace'
     | '/pace-workspace'
     | '/admin/profile'
     | '/admin/tasks'
+    | '/member-workspace/group'
+    | '/member-workspace/progress'
+    | '/member-workspace/reflections'
+    | '/member-workspace/today'
     | '/pace-workspace/attendance'
     | '/pace-workspace/compose'
     | '/pace-workspace/history'
@@ -313,23 +419,28 @@ export interface FileRouteTypes {
     | '/pace-workspace/roadmap'
     | '/admin/'
     | '/batch-workspace/'
+    | '/member-workspace/'
     | '/pace-workspace/'
     | '/admin/batches/$batchId'
     | '/admin/catalog/$bookId'
     | '/batch-workspace/books/$bookId'
     | '/batch-workspace/groups/$groupId'
+    | '/member-workspace/books/$bookId'
     | '/pace-workspace/books/$bookId'
     | '/admin/batches/'
     | '/admin/catalog/'
     | '/batch-workspace/books/'
     | '/batch-workspace/groups/'
+    | '/member-workspace/books/'
     | '/pace-workspace/books/'
+    | '/member-workspace/books/$bookId_/exam'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   BatchWorkspaceRoute: typeof BatchWorkspaceRouteWithChildren
+  MemberWorkspaceRoute: typeof MemberWorkspaceRouteWithChildren
   PaceWorkspaceRoute: typeof PaceWorkspaceRouteWithChildren
 }
 
@@ -354,6 +465,13 @@ declare module '@tanstack/react-router' {
       path: '/batch-workspace'
       fullPath: '/batch-workspace'
       preLoaderRoute: typeof BatchWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/member-workspace': {
+      id: '/member-workspace'
+      path: '/member-workspace'
+      fullPath: '/member-workspace'
+      preLoaderRoute: typeof MemberWorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pace-workspace': {
@@ -390,6 +508,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/batch-workspace/'
       preLoaderRoute: typeof BatchWorkspaceIndexRouteImport
       parentRoute: typeof BatchWorkspaceRoute
+    }
+    '/member-workspace/': {
+      id: '/member-workspace/'
+      path: '/'
+      fullPath: '/member-workspace/'
+      preLoaderRoute: typeof MemberWorkspaceIndexRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
+    }
+    '/member-workspace/group': {
+      id: '/member-workspace/group'
+      path: '/group'
+      fullPath: '/member-workspace/group'
+      preLoaderRoute: typeof MemberWorkspaceGroupRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
+    }
+    '/member-workspace/progress': {
+      id: '/member-workspace/progress'
+      path: '/progress'
+      fullPath: '/member-workspace/progress'
+      preLoaderRoute: typeof MemberWorkspaceProgressRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
+    }
+    '/member-workspace/reflections': {
+      id: '/member-workspace/reflections'
+      path: '/reflections'
+      fullPath: '/member-workspace/reflections'
+      preLoaderRoute: typeof MemberWorkspaceReflectionsRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
+    }
+    '/member-workspace/today': {
+      id: '/member-workspace/today'
+      path: '/today'
+      fullPath: '/member-workspace/today'
+      preLoaderRoute: typeof MemberWorkspaceTodayRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
     }
     '/pace-workspace/': {
       id: '/pace-workspace/'
@@ -496,6 +649,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BatchWorkspaceGroupsGroupIdRouteImport
       parentRoute: typeof BatchWorkspaceRoute
     }
+    '/member-workspace/books/': {
+      id: '/member-workspace/books/'
+      path: '/books'
+      fullPath: '/member-workspace/books/'
+      preLoaderRoute: typeof MemberWorkspaceBooksIndexRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
+    }
+    '/member-workspace/books/$bookId': {
+      id: '/member-workspace/books/$bookId'
+      path: '/books/$bookId'
+      fullPath: '/member-workspace/books/$bookId'
+      preLoaderRoute: typeof MemberWorkspaceBooksBookIdRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
+    }
     '/pace-workspace/books/': {
       id: '/pace-workspace/books/'
       path: '/books'
@@ -509,6 +676,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/pace-workspace/books/$bookId'
       preLoaderRoute: typeof PaceWorkspaceBooksBookIdRouteImport
       parentRoute: typeof PaceWorkspaceRoute
+    }
+    '/member-workspace/books/$bookId_/exam': {
+      id: '/member-workspace/books/$bookId_/exam'
+      path: '/books/$bookId/exam'
+      fullPath: '/member-workspace/books/$bookId/exam'
+      preLoaderRoute: typeof MemberWorkspaceBooksBookIdExamRouteImport
+      parentRoute: typeof MemberWorkspaceRoute
     }
   }
 }
@@ -555,6 +729,32 @@ const BatchWorkspaceRouteWithChildren = BatchWorkspaceRoute._addFileChildren(
   BatchWorkspaceRouteChildren,
 )
 
+interface MemberWorkspaceRouteChildren {
+  MemberWorkspaceGroupRoute: typeof MemberWorkspaceGroupRoute
+  MemberWorkspaceProgressRoute: typeof MemberWorkspaceProgressRoute
+  MemberWorkspaceReflectionsRoute: typeof MemberWorkspaceReflectionsRoute
+  MemberWorkspaceTodayRoute: typeof MemberWorkspaceTodayRoute
+  MemberWorkspaceIndexRoute: typeof MemberWorkspaceIndexRoute
+  MemberWorkspaceBooksBookIdRoute: typeof MemberWorkspaceBooksBookIdRoute
+  MemberWorkspaceBooksIndexRoute: typeof MemberWorkspaceBooksIndexRoute
+  MemberWorkspaceBooksBookIdExamRoute: typeof MemberWorkspaceBooksBookIdExamRoute
+}
+
+const MemberWorkspaceRouteChildren: MemberWorkspaceRouteChildren = {
+  MemberWorkspaceGroupRoute: MemberWorkspaceGroupRoute,
+  MemberWorkspaceProgressRoute: MemberWorkspaceProgressRoute,
+  MemberWorkspaceReflectionsRoute: MemberWorkspaceReflectionsRoute,
+  MemberWorkspaceTodayRoute: MemberWorkspaceTodayRoute,
+  MemberWorkspaceIndexRoute: MemberWorkspaceIndexRoute,
+  MemberWorkspaceBooksBookIdRoute: MemberWorkspaceBooksBookIdRoute,
+  MemberWorkspaceBooksIndexRoute: MemberWorkspaceBooksIndexRoute,
+  MemberWorkspaceBooksBookIdExamRoute: MemberWorkspaceBooksBookIdExamRoute,
+}
+
+const MemberWorkspaceRouteWithChildren = MemberWorkspaceRoute._addFileChildren(
+  MemberWorkspaceRouteChildren,
+)
+
 interface PaceWorkspaceRouteChildren {
   PaceWorkspaceAttendanceRoute: typeof PaceWorkspaceAttendanceRoute
   PaceWorkspaceComposeRoute: typeof PaceWorkspaceComposeRoute
@@ -587,6 +787,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   BatchWorkspaceRoute: BatchWorkspaceRouteWithChildren,
+  MemberWorkspaceRoute: MemberWorkspaceRouteWithChildren,
   PaceWorkspaceRoute: PaceWorkspaceRouteWithChildren,
 }
 export const routeTree = rootRouteImport
