@@ -1,5 +1,13 @@
 # Catalog and task workspace
 
+## Member workspace
+- [ ] Add member sidebar and mobile bottom tabs with overview and today's task.
+- [ ] Add personal library, book detail, private/public reflections, and weekly attendance previews.
+- [ ] Add book exams/results, personal/group progress, review sessions, and group-move requests.
+- [ ] Verify member flows on mobile and desktop.
+- [ ] Connect real Telegram scheduling and verified live attendance (requires a separate integration request).
+- [ ] Apply book score weighting (waiting for the user's mark allocation).
+
 - [x] Connect shared sample state and workspace navigation.
 - [x] Catalog readiness, book detail bank viewer, and filtered bank search.
 - [x] Batch and group reading overview.
