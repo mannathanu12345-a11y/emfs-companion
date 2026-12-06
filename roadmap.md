@@ -1,5 +1,7 @@
 # Catalog and task workspace
 
+- [x] Identify the UI component and shared layout used by the Pace Admin overview.
+
 ## Member workspace
 - [ ] Add member sidebar and mobile bottom tabs with overview and today's task.
 - [ ] Add personal library, book detail, private/public reflections, and weekly attendance previews.
