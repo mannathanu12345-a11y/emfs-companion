@@ -1,5 +1,10 @@
 # Catalog and task workspace
 
+## Daily task page update
+- [x] Put today's task first and expand the current book's step list on demand.
+- [x] Add spaced minimal step cards, text editing, image previews, and sample scheduling.
+- [x] Verify pioneer creation, follower reuse, and mobile overflow.
+
 - [x] Identify the UI component and shared layout used by the Pace Admin overview.
 
 ## Member workspace

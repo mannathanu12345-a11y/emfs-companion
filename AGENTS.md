@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Resolve book step rows from both the pace-specific bank and group tasks; missing group posts must not hide reusable content.
+- Keep the daily task page and inline text editor separate; image previews remain read-only and scheduling stays in sample state until Telegram is connected.
