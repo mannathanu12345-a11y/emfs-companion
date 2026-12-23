@@ -19,6 +19,7 @@ import {
   weeklySummary,
 } from "@/lib/curriculum/member-activity";
 import { PageTitle } from "./library";
+import { GroupActivities } from "./group-activities";
 
 export function WeeklyAttendance() {
   const { groupId } = useWorkspace();
@@ -58,7 +59,15 @@ export function WeeklyAttendance() {
       );
       autoTable(doc, {
         startY: 38,
-        head: [["Member", ...dates.map((date) => formatShortDate(date)), "Attendance", "Read streak", "Recognition"]],
+        head: [
+          [
+            "Member",
+            ...dates.map((date) => formatShortDate(date)),
+            "Attendance",
+            "Read streak",
+            "Recognition",
+          ],
+        ],
         body: members.map((member) => {
           const summary = weeklySummary(member, dates);
           return [
@@ -68,11 +77,20 @@ export function WeeklyAttendance() {
             ),
             `${summary.percent}% (${summary.present}/${summary.possible})`,
             `${currentReadStreak(member)} days`,
-            hasFullWeekReadMark(dates.filter((date) => date <= DEMO_TODAY).map((date) => activityFor(member, date))) ? "Full-week reader" : "—",
+            hasFullWeekReadMark(
+              dates.filter((date) => date <= DEMO_TODAY).map((date) => activityFor(member, date)),
+            )
+              ? "Full-week reader"
+              : "—",
           ];
         }),
         styles: { fontSize: 9, cellPadding: 3 },
-        columnStyles: { 0: { cellWidth: 44 }, 6: { cellWidth: 31 }, 7: { cellWidth: 23 }, 8: { cellWidth: 31 } },
+        columnStyles: {
+          0: { cellWidth: 44 },
+          6: { cellWidth: 31 },
+          7: { cellWidth: 23 },
+          8: { cellWidth: 31 },
+        },
       });
       doc.save(`EMFSC-attendance-${groupId}-${weekStart}.pdf`);
     } catch {
@@ -94,6 +112,7 @@ export function WeeklyAttendance() {
           </Button>
         }
       />
+      <GroupActivities compact />
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-border py-4">
         <Button variant="outline" size="sm" onClick={() => setWeekStart(shiftDate(weekStart, -7))}>
           <ChevronLeft />
@@ -153,7 +172,9 @@ export function WeeklyAttendance() {
           <tbody>
             {members.map((member) => {
               const summary = weeklySummary(member, dates);
-              const elapsedActivities = dates.filter((date) => date <= DEMO_TODAY).map((date) => activityFor(member, date));
+              const elapsedActivities = dates
+                .filter((date) => date <= DEMO_TODAY)
+                .map((date) => activityFor(member, date));
               const fullWeek = hasFullWeekReadMark(elapsedActivities);
               return (
                 <tr key={member.id} className="border-t border-border">
@@ -189,7 +210,18 @@ export function WeeklyAttendance() {
                     </span>
                   </td>
                   <td className="px-4 py-4 text-right">{currentReadStreak(member)} days</td>
-                  <td className="px-4 py-4 text-right text-xs">{fullWeek ? <span className="inline-flex items-center gap-1 font-medium text-gold-foreground"><Award className="size-4"/>Full-week reader</span> : elapsedActivities.length < 5 ? "In progress" : "—"}</td>
+                  <td className="px-4 py-4 text-right text-xs">
+                    {fullWeek ? (
+                      <span className="inline-flex items-center gap-1 font-medium text-gold-foreground">
+                        <Award className="size-4" />
+                        Full-week reader
+                      </span>
+                    ) : elapsedActivities.length < 5 ? (
+                      "In progress"
+                    ) : (
+                      "—"
+                    )}
+                  </td>
                 </tr>
               );
             })}
@@ -199,7 +231,9 @@ export function WeeklyAttendance() {
       <div className="mt-5 flex items-start gap-2 text-xs text-muted-foreground">
         <Users className="mt-0.5 size-4 shrink-0" />
         <p>
-          A member is present when they submit a reflection. Daily read marks build streaks; five read marks in a completed week earn full-week recognition. Future days, book-check scores and recognition do not change attendance.
+          A member is present when they submit a reflection. Daily read marks build streaks; five
+          read marks in a completed week earn full-week recognition. Future days, book-check scores
+          and recognition do not change attendance.
         </p>
       </div>
       <Button asChild variant="outline" className="mt-6">

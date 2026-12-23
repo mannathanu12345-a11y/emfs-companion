@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { bankKey, canPublish, type WorkspaceRole } from "./workspace-rules";
 import { putTask } from "./task-engine";
+import { putNotice, type ActivityDay, type GroupNotice } from "./group-activities";
 export type TaskStatus = "published" | "draft" | "scheduled" | "upcoming";
 export interface ReadingContent {
   title: string;
@@ -45,18 +46,16 @@ const seedBank: BankEntry[] = [1, 2, 3].map((step) => ({
   amEnd: step * 12,
   image: "",
 }));
-const seedTasks: ReadingTask[] = seedBank
-  .slice(0, 2)
-  .map((entry, i) => ({
-    id: `task-${i}`,
-    groupId: "g-b4-10",
-    bookId: entry.bookId,
-    step: entry.step,
-    date: `2026-11-${27 + i}`,
-    status: "published",
-    bankId: entry.id,
-    content: entry,
-  }));
+const seedTasks: ReadingTask[] = seedBank.slice(0, 2).map((entry, i) => ({
+  id: `task-${i}`,
+  groupId: "g-b4-10",
+  bookId: entry.bookId,
+  step: entry.step,
+  date: `2026-11-${27 + i}`,
+  status: "published",
+  bankId: entry.id,
+  content: entry,
+}));
 const first = seedBank[0];
 if (first)
   seedTasks.push({
@@ -70,6 +69,10 @@ if (first)
     content: first,
   });
 interface State {
+  activityDays: Record<string, ActivityDay>;
+  setActivityDay: (groupId: string, day: ActivityDay) => void;
+  notices: GroupNotice[];
+  saveNotice: (notice: GroupNotice) => void;
   role: WorkspaceRole;
   setRole: (r: WorkspaceRole) => void;
   batchId: string;
@@ -88,6 +91,8 @@ interface State {
 }
 const Context = createContext<State | null>(null);
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
+  const [activityDays, setActivityDays] = useState<Record<string, ActivityDay>>({});
+  const [notices, setNotices] = useState<GroupNotice[]>([]);
   const [role, setRole] = useState<WorkspaceRole>("super_admin");
   const [batchId, setBatchId] = useState("batch-4");
   const [groupId, setGroupId] = useState("g-b4-10");
@@ -130,6 +135,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   return (
     <Context.Provider
       value={{
+        activityDays,
+        setActivityDay: (id, day) => setActivityDays((items) => ({ ...items, [id]: day })),
+        notices,
+        saveNotice: (notice) => {
+          const next = putNotice(notices, notice, role);
+          setNotices(next);
+        },
         role,
         setRole,
         batchId,

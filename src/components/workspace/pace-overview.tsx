@@ -25,9 +25,12 @@ import {
 import { PageTitle } from "./library";
 import { Status } from "./monitoring";
 
+import { GroupActivities } from "./group-activities";
+import { dayBehavior } from "@/lib/curriculum/group-activities";
+
 export function PaceOverview() {
   const { books, groups, batches } = useAdminStore();
-  const { groupId, tasks, activeBooks } = useWorkspace();
+  const { groupId, tasks, activeBooks, activityDays } = useWorkspace();
   const group = groups.find((item) => item.id === groupId);
   const book = books.find((item) => item.id === (activeBooks[groupId] ?? books[0]?.id));
   const batch = batches.find((item) => item.id === group?.batchId);
@@ -38,6 +41,7 @@ export function PaceOverview() {
     group?.size ?? 10,
     book?.pageCount ?? 0,
   );
+  const readingDay = dayBehavior(activityDays[groupId]?.kind ?? "reading").readingRequired;
   const todayTask = tasks.find((task) => task.groupId === groupId && task.date === DEMO_TODAY);
   const members = getGroupMembers(groupId);
   const weekDates = readingDatesForWeek(mondayFor(DEMO_TODAY));
@@ -59,12 +63,17 @@ export function PaceOverview() {
         action={
           <Button asChild>
             <Link to="/pace-workspace/compose">
-              {todayTask ? "Open today’s task" : "Prepare today’s task"}
+              {!readingDay
+                ? "Prepare group posts"
+                : todayTask
+                  ? "Open today’s task"
+                  : "Prepare today’s task"}
               <ArrowRight />
             </Link>
           </Button>
         }
       />
+      <GroupActivities compact />
       <div className="mb-8 grid grid-cols-2 gap-x-5 gap-y-7 border-y border-border py-6 lg:grid-cols-4">
         {[
           {
@@ -137,7 +146,11 @@ export function PaceOverview() {
           <div className="mt-5 flex flex-wrap gap-2">
             <Button asChild variant="outline">
               <Link to="/pace-workspace/compose">
-                {todayTask?.status === "published" ? "View published task" : "Prepare task"}
+                {!readingDay
+                  ? "Prepare group posts"
+                  : todayTask?.status === "published"
+                    ? "View published task"
+                    : "Prepare task"}
                 <ArrowRight />
               </Link>
             </Button>
@@ -149,10 +162,17 @@ export function PaceOverview() {
 
         <section className="rounded-lg border border-border bg-card p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold">Today’s task</h2>
-            <Status status={todayTask?.status ?? "not prepared"} />
+            <h2 className="text-lg font-semibold">
+              {readingDay ? "Today’s task" : "Today’s posts"}
+            </h2>
+            {readingDay && <Status status={todayTask?.status ?? "not prepared"} />}
           </div>
-          {todayTask ? (
+          {!readingDay ? (
+            <p className="mt-5 text-sm text-muted-foreground">
+              No reading task required today. Prepare the reminder, break notice, or book-transition
+              posts in the task workspace.
+            </p>
+          ) : todayTask ? (
             <>
               <p className="mt-5 font-semibold">{todayTask.content.title}</p>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -270,7 +290,8 @@ export function PaceOverview() {
         </section>
       </div>
       <p className="mt-6 text-xs text-muted-foreground">
-        Sample member activity · Attendance counts reflections. Daily read marks track streaks and full-week recognition separately.
+        Sample member activity · Attendance counts reflections. Daily read marks track streaks and
+        full-week recognition separately.
       </p>
     </>
   );

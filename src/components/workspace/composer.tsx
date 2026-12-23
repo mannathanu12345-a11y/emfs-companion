@@ -35,6 +35,9 @@ import { canPublish } from "@/lib/curriculum/workspace-rules";
 import { FormattedMessage } from "./telegram-preview";
 import { TaskTextEditor } from "./task-text-editor";
 
+import { GroupActivities } from "./group-activities";
+import { dayBehavior } from "@/lib/curriculum/group-activities";
+
 type StepRow = ReturnType<typeof bookTaskSteps>[number];
 
 export function TaskComposer() {
@@ -44,7 +47,7 @@ export function TaskComposer() {
 
 function DailyTasks() {
   const { books, groups, batches } = useAdminStore();
-  const { groupId, activeBooks, tasks, bank, role } = useWorkspace();
+  const { groupId, activeBooks, tasks, bank, role, activityDays } = useWorkspace();
   const group = groups.find((item) => item.id === groupId);
   const activeBook = books.find((item) => item.id === (activeBooks[groupId] ?? books[0]?.id));
   const [bookId, setBookId] = useState(activeBook?.id ?? "");
@@ -73,71 +76,74 @@ function DailyTasks() {
           </p>
           <h1 className="text-3xl font-semibold">Daily tasks</h1>
         </header>
-        <section aria-label="Today's task" className="mb-9 border-y border-border py-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-lg font-semibold">
-              <CalendarClock className="size-5 text-teal" />
-              Today’s task
-            </h2>
-            <span className="text-xs text-muted-foreground">1 December 2026 · Sample date</span>
-          </div>
-          <p className="mt-4 text-xl font-semibold">{activeBook.title}</p>
-          {today ? (
-            <>
-              <div className="mt-3 flex flex-col gap-1">
-                <p className="font-medium">Step {today.step}</p>
-                <PageRange content={today.content} />
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {today.task?.date === DEMO_TODAY
-                    ? statusLabel(today)
-                    : today.entry
-                      ? "Bank task ready · Not prepared for today"
-                      : "Not prepared"}
-                </p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Button onClick={() => openToday(!today.entry && !today.task)}>
-                  {today.task?.status === "published" ? <Eye /> : <Pencil />}
-                  {today.task?.status === "published"
-                    ? "View today’s task"
-                    : today.task
-                      ? "Open today’s task"
-                      : "Prepare today’s task"}
-                </Button>
-                {(today.entry || today.task) && (
-                  <Button variant="outline" onClick={() => openToday(false)}>
-                    <Eye />
-                    Preview
-                  </Button>
-                )}
-              </div>
-            </>
-          ) : (
-            <p className="mt-3 text-sm text-muted-foreground">
-              This book is complete. Choose the next book from the roadmap.
-            </p>
-          )}
-          {book.id === activeBook.id && today && opened === today.step && !showAll && (
-            <div className="mt-6">
-              <TaskStepCard
-                row={today}
-                bookId={activeBook.id}
-                bookTitle={activeBook.title}
-                bookPages={activeBook.pageCount}
-                editions={activeBook.editions}
-                isOpen
-                isEditing={editing === today.step}
-                allowed={allowed}
-                onToggle={() => {
-                  setOpened(null);
-                  setEditing(null);
-                }}
-                onEdit={() => setEditing(today.step)}
-                onCloseEdit={() => setEditing(null)}
-              />
+        <GroupActivities />
+        {dayBehavior(activityDays[groupId]?.kind ?? "reading").readingRequired && (
+          <section aria-label="Today's task" className="mb-9 border-y border-border py-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="flex items-center gap-2 text-lg font-semibold">
+                <CalendarClock className="size-5 text-teal" />
+                Today’s task
+              </h2>
+              <span className="text-xs text-muted-foreground">1 December 2026 · Sample date</span>
             </div>
-          )}
-        </section>
+            <p className="mt-4 text-xl font-semibold">{activeBook.title}</p>
+            {today ? (
+              <>
+                <div className="mt-3 flex flex-col gap-1">
+                  <p className="font-medium">Step {today.step}</p>
+                  <PageRange content={today.content} />
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {today.task?.date === DEMO_TODAY
+                      ? statusLabel(today)
+                      : today.entry
+                        ? "Bank task ready · Not prepared for today"
+                        : "Not prepared"}
+                  </p>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <Button onClick={() => openToday(!today.entry && !today.task)}>
+                    {today.task?.status === "published" ? <Eye /> : <Pencil />}
+                    {today.task?.status === "published"
+                      ? "View today’s task"
+                      : today.task
+                        ? "Open today’s task"
+                        : "Prepare today’s task"}
+                  </Button>
+                  {(today.entry || today.task) && (
+                    <Button variant="outline" onClick={() => openToday(false)}>
+                      <Eye />
+                      Preview
+                    </Button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <p className="mt-3 text-sm text-muted-foreground">
+                This book is complete. Choose the next book from the roadmap.
+              </p>
+            )}
+            {book.id === activeBook.id && today && opened === today.step && !showAll && (
+              <div className="mt-6">
+                <TaskStepCard
+                  row={today}
+                  bookId={activeBook.id}
+                  bookTitle={activeBook.title}
+                  bookPages={activeBook.pageCount}
+                  editions={activeBook.editions}
+                  isOpen
+                  isEditing={editing === today.step}
+                  allowed={allowed}
+                  onToggle={() => {
+                    setOpened(null);
+                    setEditing(null);
+                  }}
+                  onEdit={() => setEditing(today.step)}
+                  onCloseEdit={() => setEditing(null)}
+                />
+              </div>
+            )}
+          </section>
+        )}
         <section aria-label="Book tasks" className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 text-lg font-semibold">

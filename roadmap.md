@@ -27,3 +27,9 @@
 - [ ] Base attendance on reflections and keep daily read streaks/full-week recognition separate.
 - [ ] Add group progress charts and a reusable auto-marked book check preview.
 - [ ] Verify the new pace-admin flows on mobile and desktop.
+
+## Pace-group day conditions (sample workspace)
+- [ ] Add shared reading, attendance, break, and book-transition day previews.
+- [ ] Add template/custom notices, sample scheduling, and member visibility.
+- [ ] Connect overview and attendance to the activity workspace.
+- [ ] Verify day rules, notice actions, and tablet/mobile layouts.
